@@ -7,9 +7,11 @@
     "icon": "./assets/images/icon.png",
     "scheme": "expobase",
     "userInterfaceStyle": "light",
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "com.carenote.app"
+    },
     "android": {
-      "package": "app.newly.preview",
+      "package": "com.carenote.app",
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -48,14 +50,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Handoff Sheet uses your photos so you can add a picture of the person you care for and their routine steps. Photos stay on this device.",
-          "cameraPermission": "Handoff Sheet uses the camera so you can take a picture of the person you care for. Photos stay on this device."
+          "photosPermission": "CareNote uses your photos so you can add a picture of the person you care for and their routine steps. Photos stay on this device.",
+          "cameraPermission": "CareNote uses the camera so you can take a picture of the person you care for. Photos stay on this device."
         }
       ],
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Handoff Sheet uses Face ID to keep care information private."
+          "faceIDPermission": "CareNote uses Face ID to keep care information private."
         }
       ]
     ],
