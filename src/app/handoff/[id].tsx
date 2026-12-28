@@ -109,6 +109,7 @@ export default function SheetPreviewScreen() {
           </Txt>
         </View>
       </ScrollView>
+      <View pointerEvents="none" className="absolute top-0 left-0 right-0 pt-safe bg-background" />
       {celebrate ? <FirstShareCelebration onDone={() => setCelebrate(false)} /> : null}
     </View>
   );

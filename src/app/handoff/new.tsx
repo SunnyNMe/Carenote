@@ -49,7 +49,7 @@ export default function NewHandoffScreen() {
 
       <Panel className="gap-4">
         <Txt variant="title">Who and when</Txt>
-        <Field label="Helper’s name" value={draft.helperName} placeholder="Jordan" onChangeText={(helperName) => set({ helperName })} />
+        <Field label="Helper’s name" value={draft.helperName} placeholder="Jordan" autoCapitalize="words" onChangeText={(helperName) => set({ helperName })} />
         <DateTimeField label="Date" mode="date" value={draft.date} onChange={(date) => set({ date })} />
         <View className="flex-row gap-3">
           <View className="flex-1">

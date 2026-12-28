@@ -10,7 +10,7 @@ import { Pressable } from '@/components/pressable';
 import { Txt } from '@/components/txt';
 import { Palette } from '@/constants/theme';
 import type { Profile } from '@/features/care/types/care';
-import { longDate } from '@/features/care/utils/format';
+import { shortDate } from '@/features/care/utils/format';
 import { essentials, supportLine } from '@/features/care/utils/stats';
 
 /** Home's person card: photo, name, last updated, essentials meter, and the big New Handoff button. */
@@ -35,7 +35,7 @@ export function ProfileCard({ profile }: { profile: Profile }) {
           <View className="flex-row items-center gap-1.5">
             <Ionicons name="calendar-outline" size={13} color={Palette.muted} />
             <Txt variant="meta" className="text-muted">
-              Last updated {longDate(new Date(profile.updatedAt))}
+              Updated {shortDate(new Date(profile.updatedAt))}
             </Txt>
           </View>
         </View>

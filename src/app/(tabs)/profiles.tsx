@@ -15,8 +15,8 @@ import { profileCounts, supportLine } from '@/features/care/utils/stats';
 
 const TILES = [
   { key: 'routines', label: 'Daily tasks', icon: 'list-outline' },
-  { key: 'communication', label: 'Comm. notes', icon: 'chatbubbles-outline' },
-  { key: 'safety', label: 'Safety details', icon: 'shield-checkmark-outline' },
+  { key: 'communication', label: 'Talking', icon: 'chatbubbles-outline' },
+  { key: 'safety', label: 'Safety', icon: 'shield-checkmark-outline' },
   { key: 'contacts', label: 'Contacts', icon: 'call-outline' },
 ] as const;
 

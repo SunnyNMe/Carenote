@@ -28,7 +28,7 @@ export function ChoiceChips({ options, value, onChange, allowClear }: ChoiceChip
             accessibilityLabel={option}
             onPress={() => onChange(selected && allowClear ? '' : option)}
             className={cn(
-              'flex-row items-center gap-1.5 rounded-full px-4 h-10',
+              'flex-row items-center gap-1.5 rounded-full px-3.5 h-10',
               selected ? 'bg-accent' : 'bg-paper border border-hairline',
             )}>
             {selected ? <Ionicons name="checkmark" size={16} color={Palette.white} /> : null}
