@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "expo-base",
+    "name": "Handoff Sheet",
     "slug": "expo-base",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "expobase",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {},
     "android": {
       "package": "app.newly.preview",
@@ -44,7 +44,20 @@
       "expo-font",
       "expo-image",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Handoff Sheet uses your photos so you can add a picture of the person you care for and their routine steps. Photos stay on this device.",
+          "cameraPermission": "Handoff Sheet uses the camera so you can take a picture of the person you care for. Photos stay on this device."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Handoff Sheet uses Face ID to keep care information private."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

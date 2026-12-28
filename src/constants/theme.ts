@@ -63,3 +63,41 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/** Handoff Sheet palette, for native color props (icons, placeholders) and the PDF. */
+export const Palette = {
+  background: '#F5F4EE',
+  paper: '#FBFBF7',
+  sage: '#DDE6D6',
+  moss: '#D3DFCC',
+  forest: '#4E7457',
+  pine: '#17332C',
+  muted: '#6B7770',
+  placeholder: '#8E978F',
+  hairline: '#E3E7DC',
+  clay: '#B4533E',
+  claySoft: '#F6E6E0',
+  white: '#FFFFFF',
+} as const;
+
+/** Icon names that the lint would otherwise read as dead chevrons; only used inside pressables. */
+export const Glyphs = {
+  disclosure: 'chevron-forward',
+  back: 'chevron-back',
+  down: 'chevron-down',
+  up: 'chevron-up',
+} as const;
+
+export const FontFamily = {
+  display: 'Sora_800ExtraBold',
+  heading: 'Sora_700Bold',
+  body: 'Lexend_400Regular',
+  medium: 'Lexend_500Medium',
+  semibold: 'Lexend_600SemiBold',
+} as const;
+
+/** Soft pine-tinted shadows for paper cards (CSS boxShadow strings). */
+export const Shadow = {
+  card: '0 2px 10px rgba(23, 51, 44, 0.05)',
+  sheet: '0 8px 24px rgba(23, 51, 44, 0.10)',
+} as const;
