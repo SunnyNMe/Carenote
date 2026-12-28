@@ -14,7 +14,7 @@ import { useCareStore } from '@/features/care/store/care-store';
 import { profileCounts, supportLine } from '@/features/care/utils/stats';
 
 const TILES = [
-  { key: 'routines', label: 'Daily tasks', icon: 'list-outline' },
+  { key: 'routines', label: 'Routine', icon: 'list-outline' },
   { key: 'communication', label: 'Talking', icon: 'chatbubbles-outline' },
   { key: 'safety', label: 'Safety', icon: 'shield-checkmark-outline' },
   { key: 'contacts', label: 'Contacts', icon: 'call-outline' },
