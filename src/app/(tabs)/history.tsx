@@ -1,126 +1,151 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, TextInput, View } from 'react-native';
 
-import { Card } from '@/components/card';
+import { Avatar, Badge, InfoChip } from '@/components/bits';
+import { ChoiceChips } from '@/components/choice-chips';
+import { Panel } from '@/components/panel';
+import { PillButton } from '@/components/pill-button';
 import { Pressable } from '@/components/pressable';
-import { TabHeader } from '@/components/screen-header';
-import { Stamp } from '@/components/stamp';
-import { Txt } from '@/components/txt';
-import { Palette } from '@/constants/theme';
-import { useGymStore } from '@/features/gym/store/gym-store';
-import { dayKey, formatDayLong, formatMonth, monthGrid, parseDay } from '@/features/gym/utils/dates';
+import { ScreenHeader } from '@/components/screen-header';
+import { Txt, useTextScale } from '@/components/txt';
+import { FontFamily, Glyphs, Palette } from '@/constants/theme';
+import { useCareStore } from '@/features/care/store/care-store';
+import type { Handoff } from '@/features/care/types/care';
+import { longDate, monthHeading, plural, possessive, timeOf } from '@/features/care/utils/format';
+import { handoffCounts, handoffSummary } from '@/features/care/utils/stats';
 
-const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ALL = 'All';
 
 export default function HistoryScreen() {
-  const entries = useGymStore((s) => s.entries);
-  const machines = useGymStore((s) => s.machines);
-  const [cursor, setCursor] = useState(() => {
-    const d = new Date();
-    return { year: d.getFullYear(), month: d.getMonth() };
+  const profiles = useCareStore((s) => s.profiles);
+  const handoffs = useCareStore((s) => s.handoffs);
+  const scale = useTextScale();
+  const [query, setQuery] = useState('');
+  const [person, setPerson] = useState(ALL);
+  const [newestFirst, setNewestFirst] = useState(true);
+
+  const nameOf = (h: Handoff) => profiles.find((p) => p.id === h.profileID)?.name || 'Untitled';
+  const sortKey = (h: Handoff) => `${h.date || h.createdAt.slice(0, 10)}|${h.createdAt}`;
+  const sorted = [...handoffs].sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+  const latestID = sorted[0]?.id;
+  const q = query.trim().toLowerCase();
+  const visible = sorted
+    .filter((h) => person === ALL || nameOf(h) === person)
+    .filter((h) => !q || [nameOf(h), h.helperName, h.plan, h.notes, h.mood].join(' ').toLowerCase().includes(q));
+  if (!newestFirst) visible.reverse();
+
+  const groups: { month: string; items: Handoff[] }[] = [];
+  visible.forEach((h) => {
+    const month = monthHeading(h.date || h.createdAt);
+    const last = groups[groups.length - 1];
+    if (last?.month === month) last.items.push(h);
+    else groups.push({ month, items: [h] });
   });
 
-  const today = dayKey();
-  const shown = new Date(cursor.year, cursor.month, 1);
-  const prefix = `${cursor.year}-${String(cursor.month + 1).padStart(2, '0')}`;
-  const monthEntries = entries.filter((e) => e.day.startsWith(prefix));
-  const gymDays = new Set(monthEntries.map((e) => e.day));
-  const kindOf = (id: string) => machines.find((m) => m.id === id)?.kind;
-  const minutes = monthEntries.filter((e) => kindOf(e.machineID) === 'minutes').reduce((n, e) => n + (e.minutes ?? 0), 0);
-  const laps = monthEntries.filter((e) => kindOf(e.machineID) === 'laps').reduce((n, e) => n + (e.laps ?? 0), 0);
-  const isThisMonth = today.startsWith(prefix);
-
-  const move = (delta: number) => {
-    const d = new Date(cursor.year, cursor.month + delta, 1);
-    setCursor({ year: d.getFullYear(), month: d.getMonth() });
-  };
+  const names = [ALL, ...profiles.map((p) => p.name || 'Untitled')];
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-32 gap-6">
-      <TabHeader title="History" subtitle="Tap a day to see or change it." />
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-22 gap-6"
+      keyboardShouldPersistTaps="handled">
+      <ScreenHeader title="History" subtitle="View past handoffs and duplicate previous sheets to save time." />
 
-      <Card>
-        <View className="flex-row items-center justify-between gap-2">
-          <Pressable onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Previous month" className="w-14 h-14 rounded-full bg-coral-soft items-center justify-center">
-            <Ionicons name="arrow-back" size={26} color={Palette.ink} />
-          </Pressable>
-          <Txt variant="title" accessibilityRole="header" className="flex-1 text-center">
-            {formatMonth(shown)}
-          </Txt>
+      <Panel tone="sage">
+        <View className="flex-row items-center gap-2 bg-paper rounded-full px-4 h-12">
+          <Ionicons name="search" size={18} color={Palette.muted} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search handoffs…"
+            placeholderTextColor={Palette.placeholder}
+            accessibilityLabel="Search handoffs"
+            className="flex-1 text-foreground leading-none"
+            style={{ fontFamily: FontFamily.body, fontSize: 15 * scale }}
+            returnKeyType="search"
+          />
+        </View>
+        <View className="flex-row items-start gap-2">
+          <View className="flex-1">
+            <ChoiceChips options={names} value={person} onChange={setPerson} />
+          </View>
           <Pressable
-            onPress={() => move(1)}
-            isDisabled={isThisMonth}
             accessibilityRole="button"
-            accessibilityLabel="Next month"
-            className="w-14 h-14 rounded-full bg-coral-soft items-center justify-center">
-            <Ionicons name="arrow-forward" size={26} color={isThisMonth ? Palette.placeholder : Palette.ink} />
+            accessibilityLabel={newestFirst ? 'Sorted newest first' : 'Sorted oldest first'}
+            onPress={() => setNewestFirst(!newestFirst)}
+            className="flex-row items-center gap-1 bg-paper border border-hairline rounded-full px-3.5 h-10">
+            <Txt variant="label">Date</Txt>
+            <Ionicons name={newestFirst ? Glyphs.down : Glyphs.up} size={16} color={Palette.pine} />
           </Pressable>
         </View>
+      </Panel>
 
-        <View className="flex-row">
-          {WEEKDAYS.map((w, i) => (
-            <View key={i} className="flex-1 items-center" accessibilityElementsHidden importantForAccessibility="no">
-              <Txt variant="label" className="text-muted">
-                {w}
-              </Txt>
-            </View>
-          ))}
-        </View>
-        <View className="gap-1">
-          {monthGrid(cursor.year, cursor.month).map((week, wi) => (
-            <View key={wi} className="flex-row">
-              {week.map((day, di) => {
-                if (!day) return <View key={di} className="flex-1 aspect-square" />;
-                const has = gymDays.has(day);
-                const future = day > today;
-                const label = `${WEEKDAY_NAMES[parseDay(day).getDay()]}, ${formatDayLong(day)}${has ? ', gym day' : ''}`;
-                return (
-                  <Pressable
-                    key={di}
-                    onPress={() => router.push({ pathname: '/day/[day]', params: { day } })}
-                    isDisabled={future}
-                    accessibilityRole="button"
-                    accessibilityLabel={label}
-                    className={`flex-1 aspect-square items-center justify-center rounded-2xl ${day === today ? 'border-2 border-coral' : ''}`}>
-                    {has ? <Stamp size={38} filled /> : null}
-                    <View className="absolute inset-0 items-center justify-center">
-                      <Txt variant="label" style={{ color: future ? Palette.placeholder : Palette.ink }}>
-                        {String(parseDay(day).getDate())}
-                      </Txt>
+      {groups.map((g) => (
+        <View key={g.month} className="gap-3">
+          <Txt variant="heading">{g.month}</Txt>
+          {g.items.map((h) => {
+            const profile = profiles.find((p) => p.id === h.profileID);
+            const counts = handoffCounts(h);
+            const when = new Date(h.createdAt);
+            return (
+              <Panel key={h.id} className="gap-3">
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open ${possessive(nameOf(h))} sheet from ${longDate(h.date || h.createdAt)}`}
+                  onPress={() => router.push({ pathname: '/handoff/[id]', params: { id: h.id } })}
+                  className="gap-3">
+                  <View className="flex-row items-center gap-3">
+                    <Avatar uri={profile?.photoUri} name={nameOf(h)} size="sm" />
+                    <View className="flex-1 gap-0.5">
+                      <Txt variant="heading">{possessive(nameOf(h))} Care Guide</Txt>
+                      <View className="flex-row items-center gap-1.5">
+                        <Ionicons name="calendar-outline" size={13} color={Palette.muted} />
+                        <Txt variant="meta" className="text-muted">
+                          {longDate(h.date || h.createdAt)}
+                          {` · ${h.start || timeOf(when)}`}
+                        </Txt>
+                      </View>
                     </View>
-                  </Pressable>
-                );
-              })}
-            </View>
-          ))}
+                    {h.id === latestID ? <Badge label="Latest" /> : null}
+                  </View>
+                  <Txt variant="body" numberOfLines={2}>
+                    {h.helperName ? `For ${h.helperName}. ` : ''}
+                    {handoffSummary(h, profile)}
+                  </Txt>
+                  <View className="flex-row flex-wrap gap-2">
+                    <InfoChip icon="checkbox-outline" label={plural(counts.tasks, 'task', 'tasks')} />
+                    <InfoChip icon="chatbubble-ellipses-outline" label={plural(counts.notes, 'note', 'notes')} />
+                    <InfoChip icon="document-outline" label="1 sheet" />
+                  </View>
+                </Pressable>
+                <PillButton
+                  label="Duplicate Sheet"
+                  icon="copy-outline"
+                  onPress={() =>
+                    router.push({ pathname: '/handoff/new', params: { profileID: h.profileID, from: h.id } })
+                  }
+                />
+              </Panel>
+            );
+          })}
         </View>
-      </Card>
+      ))}
 
-      <View className="gap-3">
-        <Txt variant="heading" accessibilityRole="header">
-          This month
-        </Txt>
-        <View className="flex-row gap-3">
-          <Total icon="calendar" label={gymDays.size === 1 ? 'visit' : 'visits'} value={gymDays.size} />
-          <Total icon="timer-outline" label="minutes" value={minutes} />
-          <Total icon="repeat" label={laps === 1 ? 'lap' : 'laps'} value={laps} />
-        </View>
-      </View>
+      {groups.length ? null : (
+        <Panel tone="dashed" className="items-center gap-2 py-8">
+          <Ionicons name="time-outline" size={30} color={Palette.forest} />
+          <Txt variant="title" className="text-center">
+            {handoffs.length ? 'No matches' : 'No handoffs yet'}
+          </Txt>
+          <Txt variant="body" className="text-muted text-center">
+            {handoffs.length
+              ? 'Try another name or word.'
+              : 'Every sheet you make is kept here, so next time you can duplicate it and only change what’s new.'}
+          </Txt>
+        </Panel>
+      )}
     </ScrollView>
-  );
-}
-
-function Total({ icon, label, value }: { icon: 'calendar' | 'timer-outline' | 'repeat'; label: string; value: number }) {
-  return (
-    <View className="flex-1 items-center gap-1 rounded-3xl bg-coral-soft py-4 px-2" accessible accessibilityLabel={`${value} ${label}`}>
-      <Ionicons name={icon} size={26} color={Palette.coral} />
-      <Txt variant="title">{String(value)}</Txt>
-      <Txt variant="meta" className="text-muted">
-        {label}
-      </Txt>
-    </View>
   );
 }

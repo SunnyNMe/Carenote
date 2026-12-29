@@ -19,62 +19,54 @@
  * design/DESIGN.md for the identity this encodes.
  * ════════════════════════════════════════════════════════════════════════════ */
 
-/* @newly:tokens:start — Gym Buddy Stamps: loyalty card (see design/DESIGN.md). Light only. */
+/* @newly:tokens:start — Handoff Sheet: sage garden (see design/DESIGN.md). Light only. */
 @layer theme {
   :root {
     @variant light {
-      --background: #FFF8F1;
-      --foreground: #2B211D;
-      --surface: #FFFFFF;
-      --surface-foreground: #2B211D;
-      --surface-secondary: #FDE4DC;
-      --muted: #67574F;
-      --accent: #E0533A;
+      --background: #F5F4EE;
+      --foreground: #17332C;
+      --surface: #FBFBF7;
+      --surface-foreground: #17332C;
+      --muted: #6B7770;
+      --accent: #4E7457;
       --accent-foreground: #FFFFFF;
-      --accent-soft: #FDE4DC;
-      --accent-soft-foreground: #2B211D;
-      --border: #F0E2D8;
-      --separator: #F0E2D8;
-      --danger: #B83A24;
-      --success: #2F7D4F;
-      --field-background: #FFFFFF;
-      --field-foreground: #2B211D;
-      --field-placeholder: #8C7C73;
-      --field-border: #EAD8CC;
+      --border: #E6E8DF;
+      --separator: #E6E8DF;
+      --danger: #B4533E;
+      --field-background: #FBFBF7;
+      --field-foreground: #17332C;
+      --field-placeholder: #8E978F;
+      --field-border: #DCE2D6;
     }
     @variant dark {
-      --background: #FFF8F1;
-      --foreground: #2B211D;
-      --surface: #FFFFFF;
-      --surface-foreground: #2B211D;
-      --surface-secondary: #FDE4DC;
-      --muted: #67574F;
-      --accent: #E0533A;
+      --background: #F5F4EE;
+      --foreground: #17332C;
+      --surface: #FBFBF7;
+      --surface-foreground: #17332C;
+      --muted: #6B7770;
+      --accent: #4E7457;
       --accent-foreground: #FFFFFF;
-      --accent-soft: #FDE4DC;
-      --accent-soft-foreground: #2B211D;
-      --border: #F0E2D8;
-      --separator: #F0E2D8;
-      --danger: #B83A24;
-      --success: #2F7D4F;
-      --field-background: #FFFFFF;
-      --field-foreground: #2B211D;
-      --field-placeholder: #8C7C73;
-      --field-border: #EAD8CC;
+      --border: #E6E8DF;
+      --separator: #E6E8DF;
+      --danger: #B4533E;
+      --field-background: #FBFBF7;
+      --field-foreground: #17332C;
+      --field-placeholder: #8E978F;
+      --field-border: #DCE2D6;
     }
   }
 }
 
 @theme {
-  --radius: 0.75rem;
-  --color-coral: #E0533A;
-  --color-coral-soft: #FDE4DC;
-  --color-sun: #FFC23D;
-  --color-sun-soft: #FFF0C9;
-  --color-sun-deep: #B7790A;
-  --color-ink: #2B211D;
-  --color-card: #FFFFFF;
-  --color-hairline: #F0E2D8;
+  --radius: 0.6rem;
+  --color-sage: #DDE6D6;
+  --color-moss: #D3DFCC;
+  --color-paper: #FBFBF7;
+  --color-pine: #17332C;
+  --color-forest: #4E7457;
+  --color-hairline: #E3E7DC;
+  --color-clay: #B4533E;
+  --color-clay-soft: #F6E6E0;
 }
 /* @newly:tokens:end */
 

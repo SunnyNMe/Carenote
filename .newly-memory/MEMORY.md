@@ -1,2 +1,2 @@
 - [No analytics](no-analytics.md): owner forbids tracking; analytics init removed on purpose
-- [Gym app rules](gym-app-rules.md): no streaks/advice, exact safety text, features not to build yet
+- [Design source](design-source.md): design pictures override spec colours; no puzzle pieces

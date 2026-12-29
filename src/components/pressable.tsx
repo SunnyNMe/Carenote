@@ -1,12 +1,12 @@
 import { PressableFeedback } from 'heroui-native';
 import type { ComponentProps } from 'react';
-import { tapHaptic } from '@/lib/feedback';
+import { Presets } from 'react-native-pulsar';
 
 /** Fire the standard selection haptic (Pulsar). Call at the START of a HeroUI <Button>'s
  *  onPress (and any other onPress that doesn't go through <Pressable>/<ListRow>) so EVERY
  *  tap has haptic feedback. */
 export function pressHaptic(): void {
-  tapHaptic();
+  Presets.System.selection();
 }
 
 type PressableProps = ComponentProps<typeof PressableFeedback>;

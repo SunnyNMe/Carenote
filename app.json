@@ -50,14 +50,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Gym Buddy Stamps uses your photos so you can add pictures of your gym's machines and how-to steps. Photos stay on this phone.",
-          "cameraPermission": "Gym Buddy Stamps uses the camera so you can take pictures of your gym's machines and how-to steps. Photos stay on this phone."
+          "photosPermission": "CareNote uses your photos so you can add a picture of the person you care for and their routine steps. Photos stay on this device.",
+          "cameraPermission": "CareNote uses the camera so you can take a picture of the person you care for. Photos stay on this device."
         }
       ],
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Gym Buddy Stamps does not use Face ID."
+          "faceIDPermission": "CareNote uses Face ID to keep care information private."
         }
       ]
     ],

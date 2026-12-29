@@ -23,14 +23,14 @@ export function Field({ label, hint, multiline, className, ...rest }: FieldProps
         multiline={multiline}
         textAlignVertical={multiline ? 'top' : 'center'}
         className={cn(
-          'bg-card text-foreground border-2 border-hairline rounded-2xl px-4',
-          multiline ? 'py-3 min-h-24' : 'min-h-14 leading-none',
+          'bg-paper text-foreground border border-hairline rounded-xl px-4',
+          multiline ? 'py-3 min-h-22' : 'h-12 leading-none',
           className,
         )}
         style={{
           fontFamily: FontFamily.body,
-          fontSize: 18 * scale,
-          lineHeight: multiline ? 25 * scale : undefined,
+          fontSize: 15 * scale,
+          lineHeight: multiline ? 21 * scale : undefined,
         }}
         {...rest}
       />
