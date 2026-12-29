@@ -13,7 +13,7 @@ const turtle = require('@/assets/images/art/turtle.png');
 const POINTS = [
   { icon: 'person-circle-outline', text: 'Write their profile once: how they communicate, routines, food, what helps.' },
   { icon: 'document-text-outline', text: 'Each time someone steps in, add today’s notes and share one clear sheet.' },
-  { icon: 'lock-closed-outline', text: 'Everything stays on this phone. No sign-up, no cloud, no tracking.' },
+  { icon: 'lock-closed-outline', text: 'Everything stays on this device. No sign-up, no cloud, no tracking.' },
 ] as const;
 
 export default function WelcomeScreen() {

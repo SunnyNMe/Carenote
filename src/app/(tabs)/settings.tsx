@@ -87,7 +87,7 @@ export default function SettingsScreen() {
     });
     if (!result.success) {
       if (result.error === 'not_enrolled' || result.error === 'passcode_not_set') {
-        Alert.alert('Set up a lock first', 'Add Face ID, a fingerprint or a passcode in your phone’s settings, then try again.');
+        Alert.alert('Set up a lock first', 'Set up Face ID, a fingerprint or a passcode in your device’s settings, then try again.');
       }
       return;
     }
@@ -115,7 +115,7 @@ export default function SettingsScreen() {
   const wipe = () =>
     confirmDelete({
       title: 'Delete all data?',
-      message: 'Every profile, photo and handoff on this phone will be permanently removed. This can’t be undone.',
+      message: 'Every profile, photo and handoff on this device will be permanently removed. This can’t be undone.',
       confirmLabel: 'Delete everything',
       onConfirm: () => {
         deleteAllPhotos();
@@ -129,7 +129,7 @@ export default function SettingsScreen() {
       <ScreenHeader title="Settings" subtitle="A safer, calmer experience for your family" />
 
       <Panel tone="sage" className="gap-4">
-        <CardHead icon="shield-checkmark" kicker="Privacy" title="You’re in control" body="Care information never leaves this phone unless you share a sheet." />
+        <CardHead icon="shield-checkmark" kicker="Privacy" title="You’re in control" body="Care information never leaves this device unless you share a sheet." />
         <View className="flex-row gap-2">
           <Tile icon="phone-portrait-outline" title="Storage" value="On this device" />
           <Tile icon="eye-off-outline" title="Tracking" value="None" />
@@ -158,12 +158,12 @@ export default function SettingsScreen() {
           </View>
         </View>
         <Txt variant="meta" className="text-muted">
-          Uses your phone’s own {method}. You can change it in the phone’s settings.
+          Uses {method} from your device. You can change it in your device’s settings.
         </Txt>
       </Panel>
 
       <Panel tone="sage" className="gap-4">
-        <CardHead icon="text" kicker="Appearance" title="Text size" body="Also follows your phone’s text size." />
+        <CardHead icon="text" kicker="Appearance" title="Text size" body="Also follows your device’s text size." />
         <PillSegments<TextScale>
           value={settings.textScale}
           onChange={(textScale) => updateSettings({ textScale })}

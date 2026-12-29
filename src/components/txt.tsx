@@ -30,7 +30,7 @@ interface TxtProps extends TextProps {
   className?: string;
 }
 
-/** All app text: the Sora / Lexend voice, scaled by the Text size setting and by the phone's own text size. */
+/** All app text: the Sora / Lexend voice, scaled by the Text size setting and by the device’s own text size. */
 export function Txt({ variant = 'body', className, style, ...rest }: TxtProps) {
   const scale = useTextScale();
   const v = VARIANTS[variant];

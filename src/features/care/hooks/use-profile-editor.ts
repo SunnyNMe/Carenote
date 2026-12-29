@@ -50,7 +50,7 @@ export function useProfileEditor(id: string) {
   const askDelete = () =>
     confirmDelete({
       title: `Delete ${profile?.name || 'this profile'}?`,
-      message: 'Their profile, photo and all their handoffs will be removed from this phone.',
+      message: 'Their profile, photo and all their handoffs will be removed from this device.',
       confirmLabel: 'Delete profile',
       onConfirm: () => {
         router.back();

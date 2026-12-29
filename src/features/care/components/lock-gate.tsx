@@ -10,7 +10,7 @@ import { useCareStore } from '@/features/care/store/care-store';
 
 const turtle = require('@/assets/images/art/turtle.png');
 
-/** Hides the app behind Face ID, fingerprint or the phone's passcode when App lock is on. */
+/** Hides the app behind Face ID, fingerprint or the device’s passcode when App lock is on. */
 export function LockGate({ children }: { children: ReactNode }) {
   const lockEnabled = useCareStore((s) => s.settings.lockEnabled);
   const [locked, setLocked] = useState(lockEnabled);

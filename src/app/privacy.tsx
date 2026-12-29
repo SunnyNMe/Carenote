@@ -7,11 +7,11 @@ import { Txt } from '@/components/txt';
 import { DISCLAIMER } from '@/features/care/utils/sheet';
 
 const POINTS = [
-  ['Stays on this phone', 'Profiles, photos and handoffs are saved only on this device. There is no account and no cloud copy.'],
+  ['Stays on this device', 'Profiles, photos and handoffs are saved only on this device. There is no account and no cloud copy.'],
   ['No ads, analytics or tracking', 'The app does not collect anything about you or the people in your profiles.'],
-  ['You decide who sees a sheet', 'A sheet leaves the phone only when you share or print it. Share it only with people you trust.'],
+  ['You decide who sees a sheet', 'A sheet leaves this device only when you share or print it. Share it only with people you trust.'],
   ['Backups are yours', 'Export data creates a file you choose where to keep. It contains private information.'],
-  ['Deleting is permanent', 'Delete data in Settings removes every profile, photo and handoff from this phone.'],
+  ['Deleting is permanent', 'Delete data in Settings removes every profile, photo and handoff from this device.'],
   ['Not medical advice', DISCLAIMER],
 ];
 
