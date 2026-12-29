@@ -17,7 +17,7 @@ const WEB_MODULE_SHIMS = {
   ),
   "expo/internal/bundle-origin": path.resolve(
     __dirname,
-    "shims/expo-bundle-origin.web.ts",
+    "shims/expo-bundle-origin.web.tsx",
   ),
 };
 
