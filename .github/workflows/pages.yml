@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npx expo install --fix
       - run: npm ci
       - run: npx expo export --platform web
       - run: touch dist/.nojekyll
