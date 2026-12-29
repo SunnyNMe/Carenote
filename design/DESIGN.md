@@ -1,57 +1,60 @@
-# Handoff Sheet — design plan
+# Gym Buddy Stamps — design plan
 
-**Subject:** a care sheet handed from a parent to a sitter, aide or relative.
-**Who:** a busy parent/caregiver, often 40+, not technical; the reader gets a PDF.
-**Core action:** tap "Handoff" on a person, add today's notes, share the sheet.
-**Moment of use:** at the door, five minutes before leaving, phone in one hand.
+**Subject:** a picture-first gym log that rewards showing up with a stamp.
+**Who:** beginners, adults 50+, and anyone who does better with pictures than text. Many won't type or read much.
+**Core action:** tap a machine photo, log it with big buttons, tap "Done", get a stamp.
+**Moment of use:** standing next to the machine, phone in one hand, maybe without reading glasses, a little out of breath.
 
 ## Directions considered
-1. Sage garden (picked — the user chose it): warm off-white page, sage cards, deep green accent, a turtle mascot (slow, steady, safe). Wide geometric titles.
-2. Clipboard paper: kraft + ink navy, typewriter labels — lost: feels clinical/old.
-3. Night-light: deep teal dark mode, amber accent — lost: the user picked a light design.
+1. Loyalty card (picked): warm white page, coral buttons, sunny yellow ink stamps like a coffee-shop punch card. Big photos of the real machines. Lexend type, built for readability.
+2. Gym chalkboard: charcoal page, chalk-white type — lost: dark and dense, harder to read for older eyes; the owner asked for bright.
+3. Sticker book: lots of colourful stickers and badges — lost: busy and edges toward babyish.
 
 ## Palette (tokens in src/global.css)
 | name | hex | token |
 | --- | --- | --- |
-| Linen page | #F5F4EE | background |
-| Paper card | #FBFBF7 | surface |
-| Sage card | #DDE6D6 | surface-secondary (hero cards, search card) |
-| Moss soft | #D3DFCC | accent-soft (light buttons, chips) |
-| Forest | #4E7457 | accent (primary buttons, icon discs, active tab) |
-| Pine ink | #17332C | foreground |
-| Lichen grey | #6F7A73 | muted |
-| Alert clay | #B4533E | danger (safety box in sheet) |
+| Warm white page | #FFF8F1 | background |
+| Card white | #FFFFFF | surface |
+| Coral | #E0533A | accent (main buttons, active tab) |
+| Coral mist | #FDE4DC | accent-soft / coral-soft |
+| Sunny stamp | #FFC23D | sun (stamps) |
+| Sun mist | #FFF0C9 | sun-soft (empty stamp spaces) |
+| Ink | #2B211D | foreground |
+| Ink soft | #67574F | muted |
 
-Light only — the picked design is light.
+Light only. Text on coral is bold and large (≥18 pt) so it clears 3:1; body text is ink on white (14:1).
 
 ## Type
-Sora ExtraBold for screen titles and card titles (wide, friendly, geometric). Lexend for body and controls (built for readability). Sizes from the picture: title ~28pt, card title 17–18, row title 15, meta 12–13. Text size setting scales all of it (0.9 / 1 / 1.2).
+Lexend everywhere (made for readability). ExtraBold for titles and big numbers, SemiBold for buttons. Big numerals (64–96 pt) for the timer, lap counter and steppers. A Text size setting (Normal / Large / Extra large) multiplies everything, on top of the phone's own text size.
 
 ## Imagery
-The turtle from the picked design, cut from the file, top-right of every tab header. Portraits are the user's own photos (from the device); the example profiles use the portraits in the picked design.
+Bright, airy community-gym photos in warm morning light, one machine per photo, nobody in frame. The user can swap any of them for their own photo.
 
 ## Shell
 ```
 ┌──────────────────────────────┐
-│ [pill]                 🐢    │
-│ Big title                    │
-│ subtitle                     │
-│ ┌ sage hero card ──────────┐ │
+│ Today              [stamp]x1 │  big title + today's stamps strip
+│ ┌ photo card ──────────────┐ │
+│ │  TREADMILL photo         │ │
+│ │  Treadmill   ⏱ Minutes   │ │
+│ │  Last time: 20 min       │ │
 │ └──────────────────────────┘ │
-│ cards scroll under the bar   │
-│ ( Home  Profiles History Set)│ native glass tab bar, forest tint
+│ ( Today  Stamps  History  Settings ) native glass tab bar, coral tint
 └──────────────────────────────┘
 ```
 
 ## Screens
-Home: date pill, "3 care guides / Ready to share", turtle; sage hero "Today's handoff" with icon disc, chips, summary, dark "Share Handoff"; "Profiles" muted label; person cards (photo, name, age · note, last updated, n/4 essentials bar, chevron, light "Handoff" button).
-Profiles: pill, "Your family profiles", cards with 4 stat tiles + "Manage Profile" (first dark), dashed "Add a family member".
-History: search card with person chips + Date sort, month headings, handoff cards with "Latest", chips, "Duplicate Sheet".
-Settings: four sage cards, each with forest icon disc + small label + headline + line, then controls (privacy tiles, lock switch, text size segmented pills, export/delete tiles).
-Pushed screens (profile editor, new handoff, sheet preview) use the same page, sage cards, Sora titles and a round back button.
+- Welcome: big stamp, one line, "Let's go".
+- Today (home): today's stamps strip on top, then big photo cards. "Edit machines" at the bottom.
+- Log (pushed): photo header, "Same as last time" card when there is a last time, then the body by type (timer / +1 lap / three steppers), "Done" fixed at the thumb.
+- Celebration (full screen): the stamp drops onto the page, a cheerful line, card progress "4 of 10".
+- Stamps: the current 10-space card, the reward, completed cards below.
+- History: month calendar with stamp dots, monthly totals, tap a day → day screen with entries to edit or delete.
+- Machine help: 3–4 steps with a photo space and one sentence, editable. Safety note.
+- Settings: units, sound, vibration, text size, reward, safety note, delete all data.
 
 ## Signature moment
-"Sheet ready": after "Preview sheet" on New Handoff, the sheet paper slides up and settles, the safety box stamps in with a soft scale, and a success haptic fires. First handoff ever shared → a one-time "First sheet shared" celebration with the turtle.
+"The stamp lands": on the celebration screen the yellow stamp starts large and tilted above the card and presses down into place with a success haptic and a short chime (sound setting). With reduced motion on, it simply appears. A full card gets one extra celebration: the reward unlocks.
 
 ## Unmistakable
-A calm sage care-sheet app with a steady turtle, whose PDF always leads with allergies, safety and who to call.
+A coffee-shop punch card for the gym: real machine photos, giant buttons, and a sunny stamp for every day you show up — never a streak to lose.

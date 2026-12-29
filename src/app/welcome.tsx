@@ -1,62 +1,40 @@
 import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 
-import { IconDisc } from '@/components/bits';
-import { Image } from '@/components/image';
-import { Panel } from '@/components/panel';
-import { PillButton } from '@/components/pill-button';
+import { BigButton } from '@/components/big-button';
+import { Stamp } from '@/components/stamp';
 import { Txt } from '@/components/txt';
-import { useCareStore } from '@/features/care/store/care-store';
-
-const turtle = require('@/assets/images/art/turtle.png');
-
-const POINTS = [
-  { icon: 'person-circle-outline', text: 'Write their profile once: how they communicate, routines, food, what helps.' },
-  { icon: 'document-text-outline', text: 'Each time someone steps in, add today’s notes and share one clear sheet.' },
-  { icon: 'lock-closed-outline', text: 'Everything stays on this device. No sign-up, no cloud, no tracking.' },
-] as const;
+import { useGymStore } from '@/features/gym/store/gym-store';
 
 export default function WelcomeScreen() {
-  const createProfile = useCareStore((s) => s.createProfile);
-  const loadExamples = useCareStore((s) => s.loadExamples);
+  const finishWelcome = useGymStore((s) => s.finishWelcome);
 
   const start = () => {
-    const id = createProfile();
-    router.replace('/');
-    router.push({ pathname: '/profile/[id]', params: { id, fresh: '1' } });
-  };
-  const explore = () => {
-    loadExamples();
+    finishWelcome();
     router.replace('/');
   };
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-10 pb-safe-offset-6 gap-6 flex-grow">
-      <Image source={turtle} className="w-56 h-35 self-center" contentFit="contain" accessibilityIgnoresInvertColors />
-      <View className="gap-2">
-        <Txt variant="display" accessibilityRole="header" style={{ fontSize: 30, lineHeight: 36 }}>
-          Handoff Sheet
-        </Txt>
-        <Txt variant="subtitle" className="text-muted">
-          A calm, clear care sheet for anyone who looks after the person you love. Ready to read in two minutes.
-        </Txt>
+    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-6 pt-safe-offset-12 pb-safe-offset-6 gap-8 flex-grow">
+      <View className="items-center gap-6 flex-1 justify-center">
+        <View className="flex-row items-center gap-3" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Stamp size={72} filled={false} />
+          <Stamp size={112} />
+          <Stamp size={72} filled={false} />
+        </View>
+        <View className="gap-3">
+          <Txt variant="display" className="text-center" accessibilityRole="header">
+            Gym Buddy Stamps
+          </Txt>
+          <Txt variant="heading" className="text-center text-muted">
+            Tap a machine, log it with big buttons, and get a stamp for every gym day.
+          </Txt>
+        </View>
       </View>
-      <Panel tone="sage">
-        {POINTS.map((p) => (
-          <View key={p.icon} className="flex-row items-center gap-3">
-            <IconDisc icon={p.icon} size="sm" />
-            <Txt variant="body" className="flex-1">
-              {p.text}
-            </Txt>
-          </View>
-        ))}
-      </Panel>
-      <View className="flex-1" />
       <View className="gap-3">
-        <PillButton label="Create first profile" icon="add" tone="solid" onPress={start} />
-        <PillButton label="Look around with examples" icon="eye-outline" onPress={explore} />
-        <Txt variant="meta" className="text-muted text-center">
-          Examples can be deleted at any time in Settings.
+        <BigButton label="Let's go" icon="arrow-forward" size="xl" onPress={start} />
+        <Txt variant="meta" className="text-center text-muted">
+          No sign-up. Everything stays on this phone.
         </Txt>
       </View>
     </ScrollView>

@@ -64,19 +64,20 @@ export const Spacing = {
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
 
-/** Handoff Sheet palette, for native color props (icons, placeholders) and the PDF. */
+/** Gym Buddy Stamps palette, for native color props (icons, tab bar, SVG stamps). Mirrors src/global.css. */
 export const Palette = {
-  background: '#F5F4EE',
-  paper: '#FBFBF7',
-  sage: '#DDE6D6',
-  moss: '#D3DFCC',
-  forest: '#4E7457',
-  pine: '#17332C',
-  muted: '#6B7770',
-  placeholder: '#8E978F',
-  hairline: '#E3E7DC',
-  clay: '#B4533E',
-  claySoft: '#F6E6E0',
+  background: '#FFF8F1',
+  card: '#FFFFFF',
+  coral: '#E0533A',
+  coralSoft: '#FDE4DC',
+  sun: '#FFC23D',
+  sunSoft: '#FFF0C9',
+  sunDeep: '#B7790A',
+  ink: '#2B211D',
+  muted: '#67574F',
+  placeholder: '#8C7C73',
+  hairline: '#F0E2D8',
+  danger: '#B83A24',
   white: '#FFFFFF',
 } as const;
 
@@ -89,15 +90,14 @@ export const Glyphs = {
 } as const;
 
 export const FontFamily = {
-  display: 'Sora_800ExtraBold',
-  heading: 'Sora_700Bold',
-  body: 'Lexend_400Regular',
-  medium: 'Lexend_500Medium',
+  black: 'Lexend_800ExtraBold',
+  bold: 'Lexend_700Bold',
   semibold: 'Lexend_600SemiBold',
+  medium: 'Lexend_500Medium',
+  body: 'Lexend_400Regular',
 } as const;
 
-/** Soft pine-tinted shadows for paper cards (CSS boxShadow strings). */
 export const Shadow = {
-  card: '0 2px 10px rgba(23, 51, 44, 0.05)',
-  sheet: '0 8px 24px rgba(23, 51, 44, 0.10)',
+  card: '0 4px 14px rgba(43, 33, 29, 0.08)',
+  stamp: '0 6px 16px rgba(183, 121, 10, 0.30)',
 } as const;

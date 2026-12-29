@@ -1,8 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { PressableFeedback, useThemeColor } from 'heroui-native';
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
-import { Presets } from 'react-native-pulsar';
+import { View } from 'react-native';
+
+import { Txt } from '@/components/txt';
+import { tapHaptic } from '@/lib/feedback';
 
 type ListRowProps = {
   title: string;
@@ -32,20 +34,20 @@ type ListRowProps = {
 export function ListRow({ title, subtitle, left, right, onPress }: ListRowProps) {
   const muted = useThemeColor('muted');
   const body = (
-    <View className="flex-row items-center gap-3 py-3" style={{ minHeight: 44 }}>
+    <View className="flex-row items-center gap-3 py-4" style={{ minHeight: 64 }}>
       {left}
       <View className="flex-1 gap-0.5">
-        <Text className="text-base text-foreground" numberOfLines={1}>
+        <Txt variant="heading" numberOfLines={2}>
           {title}
-        </Text>
+        </Txt>
         {subtitle ? (
-          <Text className="text-sm text-muted" numberOfLines={1}>
+          <Txt variant="meta" className="text-muted" numberOfLines={2}>
             {subtitle}
-          </Text>
+          </Txt>
         ) : null}
       </View>
       {right}
-      {onPress ? <Ionicons name="chevron-forward" size={16} color={muted} /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={22} color={muted} /> : null}
     </View>
   );
   if (!onPress) return body;
@@ -53,8 +55,10 @@ export function ListRow({ title, subtitle, left, right, onPress }: ListRowProps)
   // haptic on press makes every tap feel responsive (nicer than a bare RN Pressable).
   return (
     <PressableFeedback
+      accessibilityRole="button"
+      accessibilityLabel={subtitle ? `${title}. ${subtitle}` : title}
       onPress={() => {
-        Presets.System.selection();
+        tapHaptic();
         onPress();
       }}>
       {body}

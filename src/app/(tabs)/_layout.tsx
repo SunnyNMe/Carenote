@@ -1,10 +1,10 @@
 import { Redirect } from 'expo-router';
 
 import AppTabs from '@/components/app-tabs';
-import { useCareStore } from '@/features/care/store/care-store';
+import { useGymStore } from '@/features/gym/store/gym-store';
 
 export default function TabsLayout() {
-  const needsWelcome = useCareStore((s) => !s.settings.onboarded && s.profiles.length === 0);
-  if (needsWelcome) return <Redirect href="/welcome" />;
+  const onboarded = useGymStore((s) => s.onboarded);
+  if (!onboarded) return <Redirect href="/welcome" />;
   return <AppTabs />;
 }

@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
-import { Presets } from 'react-native-pulsar';
+
+import { warningHaptic } from '@/lib/feedback';
 
 type ConfirmDeleteOptions = {
   /** Dialog title, e.g. "Delete workout?". */
@@ -20,7 +21,7 @@ type ConfirmDeleteOptions = {
  *   onPress={() => confirmDelete({ title: 'Delete workout?', onConfirm: () => removeWorkout(id) })}
  */
 export function confirmDelete({ title = 'Delete?', message, confirmLabel = 'Delete', onConfirm }: ConfirmDeleteOptions): void {
-  Presets.System.notificationWarning();
+  warningHaptic();
   Alert.alert(title, message, [
     { text: 'Cancel', style: 'cancel' },
     { text: confirmLabel, style: 'destructive', onPress: onConfirm },
