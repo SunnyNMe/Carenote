@@ -1,4 +1,5 @@
 import type { EntryValues, MachineKind } from '@/features/gym/types/gym';
+import { plural } from '@/features/gym/utils/format';
 
 const MINUTES = [
   '{n} minutes! Nicely done.',
@@ -20,11 +21,11 @@ const LAPS = [
 const LAP_ONE = ['One lap! A great start.', 'One lap done. Every step counts.'];
 
 const WEIGHT = [
-  '{sets} sets done. Strong work!',
-  'All {sets} sets finished. Nice and steady.',
-  '{reps} reps, {sets} sets. You did it!',
+  '{sets} done. Strong work!',
+  '{sets} finished. Nice and steady.',
+  '{reps}, {sets}. You did it!',
   'Done! Your muscles had a good day.',
-  'That’s {sets} sets in the book. Well done.',
+  'That’s {sets} in the book. Well done.',
 ];
 
 const CARD_FULL = [
@@ -46,8 +47,8 @@ export function celebrationMessage(kind: MachineKind, values: EntryValues): stri
   const list = kind === 'minutes' ? MINUTES : kind === 'laps' ? LAPS : WEIGHT;
   return pick(list)
     .replace('{n}', String(kind === 'minutes' ? values.minutes ?? 0 : values.laps ?? 0))
-    .replace('{reps}', String(values.reps ?? 0))
-    .replace('{sets}', String(values.sets ?? 0));
+    .replace('{reps}', plural(values.reps ?? 0, 'rep'))
+    .replace('{sets}', plural(values.sets ?? 0, 'set'));
 }
 
 export function cardFullMessage(): string {

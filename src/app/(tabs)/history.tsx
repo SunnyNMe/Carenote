@@ -39,7 +39,7 @@ export default function HistoryScreen() {
   };
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-6">
+    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-32 gap-6">
       <TabHeader title="History" subtitle="Tap a day to see or change it." />
 
       <Card>

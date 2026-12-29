@@ -24,7 +24,7 @@ export default function StampsScreen() {
   const left = CARD_SIZE - current.days.length;
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-6">
+    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-32 gap-6">
       <TabHeader title="Stamp card" subtitle="One stamp for each gym day." />
 
       <View className="rounded-3xl bg-card p-5 gap-5 border-2 border-dashed border-sun" style={{ boxShadow: Shadow.card }}>

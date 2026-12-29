@@ -2,6 +2,10 @@ import type { Entry, EntryValues, MachineKind, WeightUnit } from '@/features/gym
 
 const LB_PER_KG = 2.20462;
 
+export function plural(n: number, word: string): string {
+  return `${n} ${n === 1 ? word : `${word}s`}`;
+}
+
 export function convertWeight(weight: number, from: WeightUnit, to: WeightUnit): number {
   if (from === to) return weight;
   const raw = from === 'kg' ? weight * LB_PER_KG : weight / LB_PER_KG;
@@ -29,7 +33,7 @@ export function displayWeight(entry: EntryValues, unit: WeightUnit): number {
 export function summarize(entry: EntryValues, kind: MachineKind, unit: WeightUnit): string {
   if (kind === 'minutes') return `${entry.minutes ?? 0} min`;
   if (kind === 'laps') return `${entry.laps ?? 0} ${entry.laps === 1 ? 'lap' : 'laps'}`;
-  return `${formatNumber(displayWeight(entry, unit))} ${unitLabel(unit)} · ${entry.reps ?? 0} reps · ${entry.sets ?? 0} sets`;
+  return `${formatNumber(displayWeight(entry, unit))} ${unitLabel(unit)} · ${plural(entry.reps ?? 0, 'rep')} · ${plural(entry.sets ?? 0, 'set')}`;
 }
 
 /** Words for a screen reader, without the "·" shorthand. */
@@ -37,7 +41,7 @@ export function summarizeSpoken(entry: EntryValues, kind: MachineKind, unit: Wei
   if (kind === 'minutes') return `${entry.minutes ?? 0} minutes`;
   if (kind === 'laps') return `${entry.laps ?? 0} laps`;
   const u = unit === 'kg' ? 'kilograms' : 'pounds';
-  return `${formatNumber(displayWeight(entry, unit))} ${u}, ${entry.reps ?? 0} reps, ${entry.sets ?? 0} sets`;
+  return `${formatNumber(displayWeight(entry, unit))} ${u}, ${plural(entry.reps ?? 0, 'rep')}, ${plural(entry.sets ?? 0, 'set')}`;
 }
 
 export function isLoggable(values: EntryValues, kind: MachineKind): boolean {

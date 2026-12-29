@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useRef } from 'react';
 import { ScrollView } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
@@ -22,9 +23,15 @@ export default function TodayScreen() {
   const dayCount = gymDays(entries).length;
   const onCard = dayCount === 0 ? 0 : ((dayCount - 1) % CARD_SIZE) + 1;
   const visible = machines.filter((m) => !m.hidden);
+  const scrollRef = useRef<ScrollView>(null);
+
+  // Coming back from a workout, show today's stamp at the top again.
+  useFocusEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  });
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-5">
+    <ScrollView ref={scrollRef} className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-32 gap-5">
       <TabHeader title="Today" subtitle={formatDayLong(today)} />
       <TodayStrip today={todays} machines={machines} unit={unit} onCard={todays.length > 0 ? onCard : dayCount % CARD_SIZE} />
       {visible.map((m) => (

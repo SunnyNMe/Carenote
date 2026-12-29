@@ -31,7 +31,7 @@ export default function SettingsScreen() {
     });
 
   return (
-    <KeyboardScroll className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-6" bottomOffset={24}>
+    <KeyboardScroll className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-32 gap-6" bottomOffset={24}>
       <TabHeader title="Settings" />
 
       <Card>
