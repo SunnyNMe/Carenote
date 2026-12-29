@@ -1,7 +1,7 @@
-const path = require('path');
+const path = require("path");
 
-const { getDefaultConfig } = require('expo/metro-config');
-const { withUniwindConfig } = require('uniwind/metro');
+const { getDefaultConfig } = require("expo/metro-config");
+const { withUniwindConfig } = require("uniwind/metro");
 
 const config = getDefaultConfig(__dirname);
 
@@ -11,18 +11,42 @@ const config = getDefaultConfig(__dirname);
 // before the app rendered. Redirected here rather than at each import site
 // because new screens import the package directly.
 const WEB_MODULE_SHIMS = {
-  'react-native-pulsar': path.resolve(__dirname, 'shims/react-native-pulsar.web.ts'),
+  "react-native-pulsar": path.resolve(
+    __dirname,
+    "shims/react-native-pulsar.web.ts",
+  ),
 };
+
+const WEB_INPUT_ACCESSORY_SHIM = path.resolve(
+  __dirname,
+  "shims/InputAccessoryView.web.tsx",
+);
 
 const defaultResolveRequest = config.resolver.resolveRequest;
 
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  const shim = platform === 'web' ? WEB_MODULE_SHIMS[moduleName] : undefined;
-  if (shim) return { type: 'sourceFile', filePath: shim };
-  return (defaultResolveRequest ?? context.resolveRequest)(context, moduleName, platform);
+  if (platform === "web") {
+    const shim = WEB_MODULE_SHIMS[moduleName];
+    if (shim) {
+      return { type: "sourceFile", filePath: shim };
+    }
+
+    if (
+      moduleName === "./exports/InputAccessoryView" &&
+      context.originModulePath?.includes("react-native-web")
+    ) {
+      return { type: "sourceFile", filePath: WEB_INPUT_ACCESSORY_SHIM };
+    }
+  }
+
+  return (defaultResolveRequest ?? context.resolveRequest)(
+    context,
+    moduleName,
+    platform,
+  );
 };
 
 module.exports = withUniwindConfig(config, {
-  cssEntryFile: './src/global.css',
-  dtsFile: './src/uniwind-types.d.ts',
+  cssEntryFile: "./src/global.css",
+  dtsFile: "./src/uniwind-types.d.ts",
 });
