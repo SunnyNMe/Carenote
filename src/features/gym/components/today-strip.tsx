@@ -31,7 +31,7 @@ export function TodayStrip({ today, machines, unit, onCard }: TodayStripProps) {
         {has ? (
           <View className="gap-0.5">
             {today.slice(-3).map((e) => (
-              <Txt key={e.id} variant="meta" numberOfLines={1}>
+              <Txt key={e.id} variant="meta">
                 {name(e.machineID)}: {summarize(e, kind(e.machineID), unit)}
               </Txt>
             ))}
