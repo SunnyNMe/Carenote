@@ -15,6 +15,10 @@ const WEB_MODULE_SHIMS = {
     __dirname,
     "shims/react-native-pulsar.web.ts",
   ),
+  "expo/internal/bundle-origin": path.resolve(
+    __dirname,
+    "shims/expo-bundle-origin.web.ts",
+  ),
 };
 
 const WEB_INPUT_ACCESSORY_SHIM = path.resolve(
